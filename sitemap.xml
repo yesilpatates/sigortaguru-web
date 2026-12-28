@@ -2,9 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.sigortaguru.com/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.sigortaguru.com/blog.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.sigortaguru.com/blog/dask-nedir.html</loc>
@@ -77,5 +79,29 @@
   </url>
   <url>
     <loc>https://www.sigortaguru.com/urunler.html</loc>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/2027-sigorta-police-kontrol-listesi.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/saglik-sigortasi-omur-boyu-yenileme-garantisi-2026.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/mobil-kaza-tespit-tutanagi-nasil-doldurulur.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/bes-devlet-katkisi-2026.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/imm-sigortasi-nedir.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sigortaguru.com/blog/dask-policesi-yenileme-kontrol-listesi.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
