@@ -28,7 +28,7 @@ try{
   const style=doc.createElement("style");style.textContent="#journey #world,#journey #backdrop{width:100%!important;height:100%!important;transform:none!important;will-change:auto!important}#journey .guru-layer,#journey .character,#journey .shield-glow{will-change:auto!important}#journey{--height:806px}";doc.head.append(style);
   const script=Array.from(doc.scripts).find(s=>s.getAttribute("src")?.endsWith("hero-v16/hero.js"));if(script)script.src="/assets/hero-v16/hero-preview.js?v=2";
  }
- const marker=doc.createElement("a");marker.href=target.href;marker.textContent="Mobil görünüme dön";marker.setAttribute("style","position:fixed;z-index:200;right:18px;bottom:18px;background:#1b315d;color:white;padding:10px 14px;border-radius:9px;font:700 14px Manrope,Arial,sans-serif;text-decoration:none;box-shadow:0 3px 15px #0003");doc.body.append(marker);
+ const marker=doc.createElement("a");marker.href=target.href;marker.textContent="Mobil görünüme dön";marker.setAttribute("style","color:#a3e6eb;font-weight:700;margin:0;text-decoration:underline;text-underline-offset:3px");(doc.querySelector(".footer-bottom")||doc.body).append(marker);
  document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close();
 }catch(err){const status=document.getElementById("status");if(status)status.innerHTML="Ön izleme açılamadı. <a href='./'>Mobil siteyi aç</a>";}
 })();

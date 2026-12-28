@@ -24,6 +24,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'){if(products?.open){products.open=false;products.querySelector('summary')?.focus();}else if(nav.classList.contains('open')){closeMenu();btn.focus();}}
   });
-  window.matchMedia('(min-width:1081px)').addEventListener('change',event=>{if(event.matches) closeMenu();});
+  window.matchMedia('(min-width:1181px)').addEventListener('change',event=>{if(event.matches) closeMenu();});
 });
 
