@@ -1,22 +1,11 @@
 # SigortaGuru Web
 
-GitHub Pages üzerinde çalışacak statik SigortaGuru sitesi.
+GitHub Pages statik web sitesi — www.sigortaguru.com.
 
-## Yapı
-- Ana sayfa, hakkımızda, ürünler, blog, iletişim
-- 6 ürün detay sayfası
-- WhatsApp tabanlı teklif formu
-- Responsive tasarım
-- SEO meta alanları, robots.txt, sitemap.xml, CNAME
-- Marka renkleri: #083941, #189593, #70B7B5
-- Tipografi: Outfit + Poppins
+- Onaylı Hero scroll animasyonu v16; marka renkleri #1B315D, #00A9C2, #FDF8F0.
+- Yerel Manrope Regular ve Bold fontları.
+- 11 sigorta ürün sayfası, dört ürün kategorisi, 12 blog yazısı; mevcut URL’ler korunur.
+- Teklif formu FormSubmit üzerinden mevcut adrese gönderilir. WhatsApp, Kaza Tespit Tutanağı PDF ve yasal sayfalar korunur; canlı destek entegrasyonu kaldırılmıştır.
+- Yayın: GitHub Pages / main dalı / CNAME. İçerik ve yasal metinlerin şirket tarafından doğrulanması gerekir.
 
-## Yayın
-Repository GitHub Pages ile ana branch kökünden yayınlanabilir. `CNAME` dosyası `www.sigortaguru.com` için hazırdır.
-
-## Yayın öncesi zorunlu kontroller
-1. Resmi logo dosyasını orijinal vektör/PNG ile değiştir. Mevcut wordmark marka kılavuzundan teknik önizleme için çıkarılmıştır.
-2. KVKK/Gizlilik/Çerez metinlerini şirketin gerçek veri sorumlusu bilgileriyle hukuk danışmanına doğrulat.
-3. Şirket ticari unvanı ve açık adresi doğrulanınca footer/iletişim alanına ekle.
-4. Gerekirse Analytics/Search Console doğrulama kodlarını ekle.
-5. DNS yönlendirmesi tamamlandıktan sonra HTTPS zorlamasını etkinleştir.
+Test: `node --test tests/quote-flow.test.cjs`.

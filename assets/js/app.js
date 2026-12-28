@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const btn=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.main-nav');
   if(!btn||!nav) return;
-  const closeMenu=()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');};
+  const products=nav.querySelector('.product-menu');
+  const closeMenu=()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');if(products)products.open=false;};
   btn.addEventListener('click',()=>{
     const open=nav.classList.toggle('open');
     btn.setAttribute('aria-expanded',String(open));
@@ -18,9 +19,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   nav.addEventListener('click',event=>{if(event.target.closest('a')) closeMenu();});
   document.addEventListener('click',event=>{
     if(!nav.contains(event.target)&&!btn.contains(event.target)) closeMenu();
+    else if(products&&!products.contains(event.target))products.open=false;
   });
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();btn.focus();}
+    if(event.key==='Escape'){if(products?.open){products.open=false;products.querySelector('summary')?.focus();}else if(nav.classList.contains('open')){closeMenu();btn.focus();}}
   });
-  window.matchMedia('(min-width:901px)').addEventListener('change',event=>{if(event.matches) closeMenu();});
+  window.matchMedia('(min-width:1081px)').addEventListener('change',event=>{if(event.matches) closeMenu();});
 });
+
