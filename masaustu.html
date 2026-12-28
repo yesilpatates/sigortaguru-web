@@ -1,42 +1,35 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>SigortaGuru – Masaüstü Ön İzleme</title>
-<link rel="icon" href="assets/img/sigortaguru-2026-icon.svg">
-<style>
-@font-face{font-family:Manrope;src:url(assets/fonts/manrope-regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url(assets/fonts/manrope-bold.ttf) format("truetype");font-weight:700;font-display:swap}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope,Arial,sans-serif;background:#eaf0f3;color:#1b315d}body{height:100dvh;display:flex;flex-direction:column}
-header{background:white;border-bottom:1px solid #d9e3e9;padding:12px 14px;flex-shrink:0;display:grid;gap:9px}
-.heading{display:flex;align-items:center;gap:9px;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:8px}.brand img{width:32px;height:32px}.brand strong{font-size:14px;line-height:1.3}.heading a{font-size:12px;font-weight:700;color:#087e92;text-decoration:none}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
-button{font:inherit;font-size:13px;font-weight:700;color:#1b315d;background:#f3f7f9;border:1px solid #d4e0e6;border-radius:9px;min-height:38px;cursor:pointer;padding:8px 12px}button:focus-visible{outline:2px solid #00a7c2;outline-offset:3px}button:disabled{opacity:.38;cursor:default}.fit{background:#1b315d;color:white;border-color:#1b315d}.zoom{display:flex;gap:6px;align-items:center}.zoom button{width:38px;padding:0;font-size:21px}output{min-width:45px;text-align:center;font-size:12px;font-weight:700}.hint{font-size:12px;color:#51647a;margin:0;line-height:1.5}
-.viewport{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px;display:flex;align-items:flex-start}
-.stage{position:relative;flex:none;overflow:hidden;background:white;border-radius:5px;box-shadow:0 6px 24px #1b315d26;margin-inline:auto}
-iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:white}
-@media(min-width:850px){header{display:flex;align-items:center;justify-content:space-between;gap:18px}.heading{gap:18px}.hint{max-width:290px}.controls{flex-wrap:nowrap}.viewport{padding:16px}}
-</style>
-</head>
-<body>
-<header>
-<div class="heading"><div class="brand"><img src="assets/img/sigortaguru-2026-icon.svg" alt=""><strong>Masaüstü Ön İzleme<br>1440 × 900 px</strong></div><a href="./">Mobil site ↗</a></div>
-<div class="controls"><button type="button" id="fit" class="fit">Ekrana sığdır</button><div class="zoom"><button id="minus" type="button" aria-label="Uzaklaştır">−</button><output id="level" aria-live="polite">100%</output><button id="plus" type="button" aria-label="Yakınlaştır">+</button></div><button type="button" id="home">Ana sayfa</button></div>
-<p class="hint">Siteyi aşağı kaydırarak gez. Yakınlaştırınca dış alanda sağa ve sola kaydırabilirsin.</p>
-</header>
-<main class="viewport" id="viewport" aria-label="Masaüstü site görünümü"><div class="stage" id="stage"><iframe src="./index.html" title="SigortaGuru masaüstü sitesi" id="site" loading="eager"></iframe></div></main>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=1440, user-scalable=yes"><meta name="robots" content="noindex,nofollow"><title>SigortaGuru – Masaüstü Ön İzleme</title>
+<style>body{margin:0;background:#fdf8f0;font:24px system-ui;color:#1b315d;display:grid;min-height:100vh;place-items:center}a{color:#087e92}</style></head><body><div id="status">Masaüstü görünümü açılıyor… <a href="./">Mobil site</a></div>
 <script>
-(()=>{const desktopWidth=1440,desktopHeight=900,v=document.getElementById('viewport'),stage=document.getElementById('stage'),frame=document.getElementById('site'),level=document.getElementById('level'),minus=document.getElementById('minus'),plus=document.getElementById('plus');let scale=1,fitMode=true;
-function fitScale(){const s=getComputedStyle(v);return Math.min(1,(v.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))/desktopWidth);}
-function apply(next){scale=Math.min(1.5,Math.max(fitScale(),next));stage.style.width=desktopWidth*scale+'px';stage.style.height=desktopHeight*scale+'px';frame.style.transform='scale('+scale+')';level.value=Math.round(scale*100)+'%';minus.disabled=scale<=fitScale()+.005;plus.disabled=scale>=1.5;stage.style.marginInline=desktopWidth*scale>v.clientWidth-16?'0':'auto';}
-document.getElementById('fit').onclick=()=>{fitMode=true;apply(fitScale());v.scrollTo(0,0)};
-minus.onclick=()=>{fitMode=false;apply(scale/1.25)};
-plus.onclick=()=>{fitMode=false;apply(scale*1.25)};
-document.getElementById('home').onclick=()=>{frame.src='./index.html'};
-window.addEventListener('resize',()=>{apply(fitMode?fitScale():scale)});
-apply(fitScale());})();
-</script>
-</body></html>
+(async()=>{
+const allowed=new Set(["blog.html", "blog/2027-sigorta-police-kontrol-listesi.html", "blog/bes-devlet-katkisi-2026.html", "blog/dask-nedir.html", "blog/dask-policesi-yenileme-kontrol-listesi.html", "blog/deprem-cantasinda-neler-olmali.html", "blog/deprem-oncesinde-hangi-onlemler-alinmali.html", "blog/imm-sigortasi-nedir.html", "blog/kasko-ve-trafik-sigortasi-farki.html", "blog/mobil-kaza-tespit-tutanagi-nasil-doldurulur.html", "blog/saglik-sigortasi-omur-boyu-yenileme-garantisi-2026.html", "blog/tamamlayici-saglik-sigortasi-nedir.html", "blog/tamamlayici-saglik-ve-ozel-saglik-farklari.html", "cerez-politikasi.html", "gizlilik.html", "hakkimizda.html", "iletisim.html", "index.html", "kvkk.html", "teklif-al.html", "urun/bireysel-emeklilik-sigortasi.html", "urun/dask.html", "urun/evcil-hayvan-sigortasi.html", "urun/ferdi-kaza-sigortasi.html", "urun/isyeri-sigortasi.html", "urun/kasko-sigortasi.html", "urun/konut-sigortasi.html", "urun/ozel-saglik-sigortasi.html", "urun/seyahat-saglik-sigortasi.html", "urun/tamamlayici-saglik-sigortasi.html", "urun/trafik-sigortasi.html", "urunler.html"]);
+const params=new URLSearchParams(location.search);let selected=params.get("sayfa")||"index.html";if(!allowed.has(selected))selected="index.html";
+const target=new URL("/"+selected,location.origin);if(params.has("type"))target.searchParams.set("type",params.get("type"));
+try{
+ const response=await fetch(target.pathname+target.search);if(!response.ok)throw Error("Sayfa açılamadı");
+ const html=await response.text(),doc=new DOMParser().parseFromString(html,"text/html");
+ const viewport=doc.querySelector('meta[name="viewport"]');viewport.content="width=1440, user-scalable=yes";
+ const robot=doc.createElement("meta");robot.name="robots";robot.content="noindex,nofollow";doc.head.append(robot);
+ const base=doc.createElement("base");base.href=target.href;doc.head.prepend(base);
+ doc.querySelectorAll("a[href]").forEach(a=>{
+  const raw=a.getAttribute("href");if(!raw||raw.startsWith("#"))return;
+  let url;try{url=new URL(raw,target)}catch{return}
+  if(url.origin!==location.origin)return;
+  const path=url.pathname==="/"?"index.html":url.pathname.slice(1);
+  if(!allowed.has(path))return;
+  const next=new URL("/masaustu.html",location.origin);if(path!=="index.html")next.searchParams.set("sayfa",path);
+  if(url.searchParams.has("type"))next.searchParams.set("type",url.searchParams.get("type"));
+  next.hash=url.hash;a.href=next.href;
+ });
+ const world=doc.getElementById("world"),backdrop=doc.getElementById("backdrop");
+ if(world&&backdrop){
+  for(const el of [world,backdrop]){el.setAttribute("width","100%");el.setAttribute("height","100%");el.setAttribute("preserveAspectRatio","none");}
+  const style=doc.createElement("style");style.textContent="#journey #world,#journey #backdrop{width:100%!important;height:100%!important;transform:none!important;will-change:auto!important}#journey .guru-layer,#journey .character,#journey .shield-glow{will-change:auto!important}#journey{--height:806px}";doc.head.append(style);
+  const script=Array.from(doc.scripts).find(s=>s.getAttribute("src")?.endsWith("hero-v16/hero.js"));if(script)script.src="/assets/hero-v16/hero-preview.js?v=2";
+ }
+ const marker=doc.createElement("a");marker.href=target.href;marker.textContent="Mobil görünüme dön";marker.setAttribute("style","position:fixed;z-index:200;right:18px;bottom:18px;background:#1b315d;color:white;padding:10px 14px;border-radius:9px;font:700 14px Manrope,Arial,sans-serif;text-decoration:none;box-shadow:0 3px 15px #0003");doc.body.append(marker);
+ document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close();
+}catch(err){const status=document.getElementById("status");if(status)status.innerHTML="Ön izleme açılamadı. <a href='./'>Mobil siteyi aç</a>";}
+})();
+</script></body></html>
