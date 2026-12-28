@@ -111,3 +111,8 @@
 .wa-fab:hover{background:var(--aqua);color:var(--dark)}
 .nav-link.active:after{background:var(--brand)}
 .download-fab{border-color:var(--brand)}
+
+/* SVG viewBox-only logo gets an explicit layout box. */
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand img{width:140px;height:60px;object-fit:contain}
+@media(max-width:600px){.brand img{width:135px;height:58px}}
