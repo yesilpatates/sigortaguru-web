@@ -1,5 +1,12 @@
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+  const quoteType=document.querySelector('#quote-form select[name="type"]');
+  if(quoteType){
+    const requestedType=new URLSearchParams(window.location.search).get('type');
+    if(requestedType&&Array.from(quoteType.options).some(option=>option.value===requestedType)){
+      quoteType.value=requestedType;
+    }
+  }
   const btn=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.main-nav');
   if(!btn||!nav) return;
