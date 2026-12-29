@@ -7,7 +7,7 @@ const allowed=new Set(["blog.html", "blog/2027-sigorta-police-kontrol-listesi.ht
 const params=new URLSearchParams(location.search);let selected=params.get("sayfa")||"index.html";if(!allowed.has(selected))selected="index.html";
 const target=new URL("/"+selected,location.origin);if(params.has("type"))target.searchParams.set("type",params.get("type"));
 try{
- const response=await fetch(target.pathname+target.search);if(!response.ok)throw Error("Sayfa açılamadı");
+ const fetchUrl=new URL(target);fetchUrl.searchParams.set("_sgpreview",String(Date.now()));const response=await fetch(fetchUrl.pathname+fetchUrl.search,{cache:"no-store"});if(!response.ok)throw Error("Sayfa açılamadı");
  const html=await response.text(),doc=new DOMParser().parseFromString(html,"text/html");
  const viewport=doc.querySelector('meta[name="viewport"]');viewport.content="width=1440, user-scalable=yes";
  const robot=doc.createElement("meta");robot.name="robots";robot.content="noindex,nofollow";doc.head.append(robot);
