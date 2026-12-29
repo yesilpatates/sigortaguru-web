@@ -404,3 +404,53 @@ main>.section-dark{width:var(--shell-width);margin:32px auto 48px;padding:32px 4
  .category-grid .product-card p,.products-directory .product-card p{grid-column:2;margin:0;font-size:14px;line-height:1.5}
  .category-grid .product-card>span:last-child,.products-directory .product-card>span:last-child{grid-column:2;margin:3px 0 0}
 }
+
+/* Compact hero: crop surplus sky; preserve the original scene artwork and ground alignment. */
+main>#journey{
+  --hero-crop:145px;
+  --height:min(clamp(440px,42vw,580px),calc(100svh - var(--header-height) - 14px));
+}
+main>#journey .hero-row .copy{padding:clamp(28px,3.4vw,48px);align-self:center;transform:translateY(-36px)}
+main>#journey .copy .kicker{font-size:12px;letter-spacing:.09em;font-weight:700;color:#00788e}
+main>#journey .copy h1{font-size:clamp(29px,3.05vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.028em;margin:13px 0 13px;max-width:460px;text-wrap:balance}
+main>#journey .copy h1 em{color:#1b315d;font-weight:700}
+main>#journey .copy p{font-size:clamp(15px,1.25vw,17px);line-height:1.6;max-width:380px;color:#344b66}
+main>#journey .final-scene svg{max-height:66%}
+/* White type for every filled action; darker teal keeps primary buttons legible. */
+.btn,.btn:hover,.btn:focus-visible{color:#fff!important}
+.btn:not(.btn-light){background:#007F93;border-color:#007F93}
+.btn:not(.btn-light):hover{background:#006779;border-color:#006779}
+.btn-light{background:#1B315D;border-color:#1B315D;color:white!important}
+.btn-light:hover{background:#24467a;border-color:#24467a;color:white!important}
+.header-report{background:#1B315D;border-color:#1B315D;color:#fff}
+.header-report:hover{background:#24467a;border-color:#24467a;color:#fff}
+.header-whatsapp{background:#25D366;border-color:#25D366;color:#fff;font-weight:700;text-shadow:0 1px 2px #075e3666}
+.header-whatsapp:hover{background:#1fbd5a;border-color:#1fbd5a;color:#fff}
+main>#journey .journey-skip{background:#007F93;border-color:#007F93;color:#fff}
+main>#journey .journey-skip:hover{background:#006779;border-color:#006779;color:#fff}
+main>#journey .controls button{background:#526E80;border-color:#526E80;color:#fff}
+main>#journey .controls button:hover{background:#365467;border-color:#365467;color:#fff}
+main>#journey .controls button.active{background:#1B315D;border-color:#1B315D;color:#fff}
+.map-node{background:#007F93;border-color:#007F93;color:#fff}
+.map-node:hover{background:#006779;border-color:#006779}
+.map-node.selected{background:#1B315D;border-color:#1B315D;color:#fff}
+@media(max-width:1000px) and (min-width:701px){
+ main>#journey{--hero-crop:130px;--height:min(clamp(390px,54vw,520px),calc(100svh - var(--header-height) - 14px))}
+ main>#journey .copy h1{font-size:clamp(27px,3.4vw,39px)}
+ main>#journey .hero-row .copy{padding:28px}
+}
+@media(max-width:700px){
+ main>#journey{--hero-crop:95px;--height:min(520px,calc(100svh - var(--header-height) - 12px))}
+ main>#journey .hero-row .copy{padding:19px 18px 5px;align-self:start;transform:none}
+ main>#journey .copy .kicker{font-size:11px;letter-spacing:.08em}
+ main>#journey .copy h1{font-size:clamp(27px,6.9vw,35px);line-height:1.14;letter-spacing:-.025em;margin:8px 0;max-width:100%;text-wrap:balance}
+ main>#journey .copy p{font-size:14px;line-height:1.5;max-width:100%}
+ main>#journey .final-scene svg{max-height:60%}
+}
+@media(max-height:440px) and (max-width:1000px){
+ main>#journey{--hero-crop:0px;--height:calc(100svh - var(--header-height) - 12px)}
+ main>#journey .hero-row .copy{padding:10px 15px;align-self:center;transform:none}
+ main>#journey .copy h1{font-size:clamp(20px,4vw,30px);margin:6px 0}
+ main>#journey .copy p{font-size:12px;line-height:1.35}
+ main>#journey .final-scene svg{max-height:58%}
+}
